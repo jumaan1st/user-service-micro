@@ -1,15 +1,15 @@
 package com.microservices.userservices.service.impl;
 
-import com.microservices.userservices.entity.Ratings;
+import com.microservices.userservices.external.model.Ratings;
 import com.microservices.userservices.entity.User;
 import com.microservices.userservices.exception.customexceptions.UserAlreadyExistsException;
 import com.microservices.userservices.repository.UserRepository;
 import com.microservices.userservices.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.microservices.userservices.external.service.RatingClient;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Map;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-    private final RestTemplate restTemplate;
+    private final RatingClient ratingClient;
 
     @Override
     public User save(User user) {
@@ -85,9 +85,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findById(String id) {
-        User user =userRepository.findById(id)
+        User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        List<Ratings> ratings=restTemplate.getForObject("http://localhost:8081/api/ratings//user/" + user.getUserId(), List.class);
+        List<Ratings> ratings = ratingClient.getRatingsByUserId(user.getUserId());
         user.setRatingsList(ratings);
         return user;
     }

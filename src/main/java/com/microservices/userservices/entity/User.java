@@ -13,6 +13,7 @@ import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.List;
+import com.microservices.userservices.external.model.Ratings;
 
 @Entity
 @Getter

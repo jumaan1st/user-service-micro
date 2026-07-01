@@ -1,4 +1,4 @@
-package com.microservices.userservices.entity;
+package com.microservices.userservices.external.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,4 +15,5 @@ public class Ratings {
     private String hotelId;
     private String rating;
     private String feedback;
+    private Hotel hotel;
 }
